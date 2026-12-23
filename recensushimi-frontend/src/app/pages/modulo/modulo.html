@@ -1,0 +1,203 @@
+@if (campi(); as c) {
+  @let err = errori();
+  <div class="form-page">
+    <h1 class="titolo-pagina">{{ titolo() }}</h1>
+    <p class="muted">I campi con <span class="req">*</span> sono obbligatori.</p>
+
+    <form id="modulo" novalidate autocomplete="off" (submit)="salva($event)">
+      @if (modo() === 'nuovo') {
+        <div class="field tipo">
+          <span class="field-label" id="l-tipo">Che cosa aggiungi?</span>
+          <div class="segmented due" role="radiogroup" aria-labelledby="l-tipo">
+            <button type="button" role="radio" [attr.aria-checked]="c.stato === 'VISITATO'" (click)="cambia({ stato: 'VISITATO' })">Ci siamo stati</button>
+            <button type="button" role="radio" [attr.aria-checked]="c.stato === 'DA_PROVARE'" (click)="cambia({ stato: 'DA_PROVARE' })">Da provare</button>
+          </div>
+        </div>
+      }
+
+      <section class="form-section" aria-labelledby="s1">
+        <h2 id="s1"><span class="num" aria-hidden="true">1</span>Il ristorante</h2>
+        <div class="form-body">
+          <div class="field" data-campo="nome">
+            <label for="f-nome">Nome <span class="req">*</span></label>
+            <input #nome id="f-nome" class="input" type="text" [maxLength]="L.nome" autocapitalize="words" [value]="c.nome"
+              [attr.aria-invalid]="!!err['nome']" aria-describedby="e-nome" (input)="cambia({ nome: nome.value })" />
+            <div class="field-error" id="e-nome">{{ err['nome'] }}</div>
+          </div>
+          @if (doppione(); as d) {
+            <div class="dup-warning" role="status"><app-icona nome="alert" />
+              <div><strong>Possibile duplicato:</strong> c'è già «{{ d.nome }}» a {{ d.citta }}{{ d.stato === 'DA_PROVARE' ? ', tra i posti da provare' : '' }}. Puoi comunque salvare.</div>
+            </div>
+          }
+          <div class="field-row">
+            <div class="field" data-campo="citta">
+              <label for="f-citta">Città <span class="req">*</span></label>
+              <input #citta id="f-citta" class="input" type="text" list="elenco-citta" [maxLength]="L.citta" autocapitalize="words" [value]="c.citta"
+                [attr.aria-invalid]="!!err['citta']" aria-describedby="e-citta" (input)="cambia({ citta: citta.value })" (blur)="sistema('citta', citta.value)" />
+              <div class="field-error" id="e-citta">{{ err['citta'] }}</div>
+            </div>
+            <div class="field" data-campo="cucina">
+              <label for="f-cucina">Cucina <span class="req">*</span></label>
+              <input #cucina id="f-cucina" class="input" type="text" list="elenco-cucine" [maxLength]="L.cucina" [value]="c.cucina" placeholder="Giapponese, Romana, Pizza…"
+                [attr.aria-invalid]="!!err['cucina']" aria-describedby="e-cucina" (input)="cambia({ cucina: cucina.value })" (blur)="sistema('cucina', cucina.value)" />
+              <div class="field-error" id="e-cucina">{{ err['cucina'] }}</div>
+            </div>
+          </div>
+          <div class="field" data-campo="indirizzo">
+            <label for="f-indirizzo">Indirizzo</label>
+            <input #indirizzo id="f-indirizzo" class="input" type="text" [maxLength]="L.indirizzo" [value]="c.indirizzo" aria-describedby="h-indirizzo" (input)="cambia({ indirizzo: indirizzo.value })" />
+            <div class="field-hint" id="h-indirizzo">Facoltativo: serve anche per il link a Mappe.</div>
+            <div class="field-error">{{ err['indirizzo'] }}</div>
+          </div>
+          <div class="field-row">
+            <div class="field" data-campo="fasciaPrezzo">
+              <span class="field-label" id="l-fascia">Fascia di prezzo @if (c.stato === 'VISITATO') {<span class="req">*</span>}</span>
+              <div class="segmented" [class.invalid]="err['fasciaPrezzo']" role="radiogroup" aria-labelledby="l-fascia" aria-describedby="e-fascia">
+                @for (f of [1, 2, 3, 4]; track f) {
+                  <button type="button" role="radio" [attr.aria-checked]="c.fasciaPrezzo === f" [attr.aria-label]="'Fascia ' + f + ' su 4'" (click)="cambia({ fasciaPrezzo: f })">{{ '€'.repeat(f) }}</button>
+                }
+              </div>
+              <div class="field-error" id="e-fascia">{{ err['fasciaPrezzo'] }}</div>
+            </div>
+            @if (c.stato === 'VISITATO') {
+              <div class="field" data-campo="dataVisita">
+                <label for="f-data">Data della visita <span class="req">*</span></label>
+                <input #data id="f-data" class="input" type="date" [max]="oggi" [value]="c.dataVisita"
+                  [attr.aria-invalid]="!!err['dataVisita']" aria-describedby="e-data" (change)="cambia({ dataVisita: data.value })" />
+                <div class="field-error" id="e-data">{{ err['dataVisita'] }}</div>
+              </div>
+            }
+          </div>
+          <datalist id="elenco-citta">@for (x of suggerimenti.citta(); track x) {<option [value]="x"></option>}</datalist>
+          <datalist id="elenco-cucine">@for (x of suggerimenti.cucine(); track x) {<option [value]="x"></option>}</datalist>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="s2">
+        <h2 id="s2"><span class="num" aria-hidden="true">2</span>{{ c.stato === 'VISITATO' ? 'Cosa avete mangiato' : 'Cosa vorreste provare' }}</h2>
+        <div class="form-body">
+          <div class="field" data-campo="piatti">
+            <span class="field-label">Piatti</span>
+            <div class="dish-rows">
+              @for (p of c.piatti; track $index) {
+                <div class="dish-row">
+                  <input #piatto class="input" type="text" [maxLength]="L.piatto" aria-label="Nome del piatto" placeholder="Nome del piatto" [value]="p.nome"
+                    (input)="cambiaPiatto($index, { nome: piatto.value })" (keydown.enter)="$event.preventDefault(); aggiungiPiatto()" />
+                  <button type="button" class="rec-toggle" aria-label="Consigliato" [attr.aria-pressed]="p.consigliato" (click)="cambiaPiatto($index, { consigliato: !p.consigliato })">
+                    <app-icona nome="star" [piena]="p.consigliato" /><span class="lbl">Consigliato</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-icon" aria-label="Rimuovi piatto" (click)="togliPiatto($index)"><app-icona nome="trash" /></button>
+                </div>
+              }
+            </div>
+            @if (c.piatti.length < L.piatti) {
+              <div><button type="button" class="btn btn-sm" (click)="aggiungiPiatto()"><app-icona nome="plus" />Aggiungi piatto</button></div>
+            }
+            <div class="field-error">{{ err['piatti'] }}</div>
+          </div>
+          <div class="field" data-campo="tag">
+            <label for="f-tag">Tag</label>
+            <app-tag-input [tag]="c.tag" (tagChange)="cambia({ tag: $event })" [suggerimenti]="suggerimenti.tag()" />
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="s3">
+        <h2 id="s3"><span class="num" aria-hidden="true">3</span>Foto</h2>
+        <div class="form-body" data-campo="foto">
+          @if (foto().length) {
+            <div class="photo-grid">
+              @for (f of foto(); track f.chiave) {
+                <div class="photo-item">
+                  <div class="photo-thumb">
+                    @if (f.anteprima) {
+                      <img [src]="f.anteprima" [alt]="'Anteprima foto ' + ($index + 1)" />
+                    } @else {
+                      <app-foto-img [id]="f.id!" [alt]="'Anteprima foto ' + ($index + 1)" />
+                    }
+                    @if ($first) {
+                      <span class="cover-badge">Copertina</span>
+                    }
+                    <span class="photo-size">{{ F.peso(f.dimensione) }}</span>
+                  </div>
+                  <div class="photo-tools">
+                    <button type="button" [attr.aria-label]="'Sposta la foto ' + ($index + 1) + ' a sinistra'" [disabled]="$first" (click)="spostaFoto($index, -1)"><app-icona nome="chevronLeft" /></button>
+                    <button type="button" [attr.aria-label]="'Elimina la foto ' + ($index + 1)" (click)="togliFoto($index)"><app-icona nome="trash" /></button>
+                    <button type="button" [attr.aria-label]="'Sposta la foto ' + ($index + 1) + ' a destra'" [disabled]="$last" (click)="spostaFoto($index, 1)"><app-icona nome="chevronRight" /></button>
+                  </div>
+                  <input #dida type="text" [maxLength]="L.didascalia" placeholder="Didascalia" [attr.aria-label]="'Didascalia foto ' + ($index + 1)" [value]="f.didascalia" (input)="didascalia($index, dida.value)" />
+                </div>
+              }
+            </div>
+          }
+          <label class="photo-add" [class.disabled]="foto().length >= L.foto || elaborazione()">
+            <input #file class="visually-hidden" type="file" accept="image/*" multiple [disabled]="foto().length >= L.foto || !!elaborazione()" (change)="scegliFoto(file)" />
+            <app-icona nome="camera" />{{ foto().length >= L.foto ? 'Massimo ' + L.foto + ' foto' : 'Aggiungi foto (' + foto().length + '/' + L.foto + ')' }}
+          </label>
+          @if (elaborazione(); as t) {
+            <div class="photo-busy" role="status"><span class="spinner" aria-hidden="true"></span>{{ t }}</div>
+          }
+          <div class="field-hint">{{ foto().length ? 'Peso totale: ' + F.peso(pesoFoto()) + '. La prima foto è la copertina.' : 'Le foto vengono rimpicciolite e compresse prima di caricarle.' }}</div>
+        </div>
+      </section>
+
+      @if (c.stato === 'VISITATO') {
+        <section [class]="'form-section review-section ' + io().username" aria-labelledby="s4">
+          <h2 id="s4"><span class="num" aria-hidden="true">4</span><app-avatar [utente]="io()" />La tua recensione</h2>
+          <div class="form-body">
+            @if (recensioneFacoltativa()) {
+              <div data-campo="recensisco">
+                <app-interruttore [attivo]="c.recensisco" (attivoChange)="cambia({ recensisco: $event })">Aggiungi la mia recensione</app-interruttore>
+              </div>
+            }
+            @if (c.recensisco) {
+              <div class="field" data-campo="voto">
+                <span class="field-label">Voto <span class="req">*</span></span>
+                <app-stelle-input [voto]="c.mia.voto" (votoChange)="cambiaMia({ voto: $event })" etichetta="Il tuo voto" [invalido]="!!err['voto']" />
+                <div class="field-error">{{ err['voto'] }}</div>
+              </div>
+              <div class="field" data-campo="testo">
+                <label for="f-testo">Recensione <span class="req">*</span></label>
+                <textarea #testo id="f-testo" class="textarea" [maxLength]="L.testoMax" placeholder="Com'è andata? Atmosfera, piatti, servizio…" [value]="c.mia.testo"
+                  [attr.aria-invalid]="!!err['testo']" aria-describedby="e-testo" (input)="cambiaMia({ testo: testo.value })"></textarea>
+                <div class="counter" [class.over]="c.mia.testo.length >= L.testoMax">{{ c.mia.testo.length }} / {{ L.testoMax }}</div>
+                <div class="field-error" id="e-testo">{{ err['testo'] }}</div>
+              </div>
+              <div class="field-row">
+                <div class="field" data-campo="spesaATesta">
+                  <label for="f-spesa">Spesa a testa (€)</label>
+                  <input #spesa id="f-spesa" class="input" type="text" inputmode="decimal" maxlength="10" placeholder="32,50" [value]="c.mia.spesa"
+                    [attr.aria-invalid]="!!err['spesaATesta']" aria-describedby="e-spesa" (input)="cambiaMia({ spesa: spesa.value })" />
+                  <div class="field-error" id="e-spesa">{{ err['spesaATesta'] }}</div>
+                </div>
+                <div class="field">
+                  <span class="field-label" id="l-torna">Ci torneresti?</span>
+                  <div class="segmented tre" role="radiogroup" aria-labelledby="l-torna">
+                    <button type="button" role="radio" [attr.aria-checked]="c.mia.ciTornerei === true" (click)="cambiaMia({ ciTornerei: true })">Sì</button>
+                    <button type="button" role="radio" [attr.aria-checked]="c.mia.ciTornerei === false" (click)="cambiaMia({ ciTornerei: false })">No</button>
+                    <button type="button" role="radio" [attr.aria-checked]="c.mia.ciTornerei === null" (click)="cambiaMia({ ciTornerei: null })">Non so</button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+        <p class="altra">Ognuno scrive la propria recensione dal suo account.</p>
+      }
+    </form>
+
+    <div class="form-bar">
+      <button type="button" class="btn" [disabled]="!!salvataggio()" (click)="annulla()">Annulla</button>
+      <button type="submit" form="modulo" class="btn btn-primary" [disabled]="!!salvataggio()">
+        @if (salvataggio(); as t) { {{ t }} } @else { <app-icona nome="check" />Salva }
+      </button>
+    </div>
+  </div>
+} @else if (erroreCaricamento()) {
+  <app-stato-vuoto titolo="Non riesco ad aprire la scheda" arte="chiuso">
+    <p>{{ erroreCaricamento() }}</p>
+    <button type="button" class="btn btn-primary" (click)="apri()">Riprova</button>
+  </app-stato-vuoto>
+} @else {
+  <p class="titolo-pagina muted" role="status">Un attimo…</p>
+}

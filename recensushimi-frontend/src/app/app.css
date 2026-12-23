@@ -1,0 +1,131 @@
+/* ---------- testata: il quartiere di sera ---------- */
+.app-header {
+  position: relative;
+  height: calc(112px + var(--safe-t));
+  overflow: hidden;
+  background: linear-gradient(var(--notte), #1D3A5C 55%, #35608C);
+}
+.app-header.solo-largo {
+  display: none;
+}
+.app-header ::ng-deep svg {
+  overflow: visible;
+}
+.app-header > app-illustrazione ::ng-deep svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 390px;
+  height: 128px;
+}
+.app-header-inner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(18px + var(--safe-t)) var(--lato) 0;
+  display: flex;
+  align-items: center;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.top-nav {
+  display: none;
+}
+@media (min-width: 640px) {
+  .app-header {
+    height: 140px;
+  }
+  .app-header > app-illustrazione ::ng-deep svg {
+    width: 488px;
+    height: 160px;
+  }
+}
+@media (min-width: 1025px) {
+  .app-header, .app-header.solo-largo {
+    display: block;
+    height: 150px;
+  }
+  .app-header.solo-largo {
+    height: 120px;
+  }
+  .top-nav {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 28px;
+    margin-left: 40px;
+  }
+  .top-nav a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    border-bottom: 4px solid transparent;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color var(--t);
+  }
+  .top-nav a:not(.btn):hover {
+    border-bottom-color: var(--ink);
+  }
+  .top-nav a[aria-current="page"]:not(.btn) {
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* ---------- menu in basso ---------- */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-bottom: var(--safe-b);
+  background: var(--notte);
+  border-top: 2px solid var(--line-soft);
+  view-transition-name: menu;
+}
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: calc(var(--bottomnav-h) - 2px);
+  color: var(--ink-2);
+  font-size: .8125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bottom-nav a:focus-visible {
+  outline-offset: -4px;
+}
+.bottom-nav .icon {
+  width: 24px;
+  height: 24px;
+  transition: transform var(--t) var(--ease), color var(--t);
+}
+.bottom-nav a:active .icon {
+  transform: scale(.85);
+}
+.bottom-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+.bottom-nav a[aria-current="page"] .icon {
+  color: var(--accent);
+}
+@media (min-width: 1025px) {
+  .bottom-nav {
+    display: none;
+  }
+}

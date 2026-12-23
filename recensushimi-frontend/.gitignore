@@ -1,0 +1,7 @@
+/dist
+/node_modules
+/.angular
+/coverage
+/.idea
+.DS_Store
+npm-debug.log*

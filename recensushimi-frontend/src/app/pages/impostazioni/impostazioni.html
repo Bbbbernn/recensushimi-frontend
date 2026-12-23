@@ -1,0 +1,38 @@
+<h1 class="titolo-pagina">Impostazioni</h1>
+<div class="settings-stack">
+  <section class="settings-card io" [class]="io().username">
+    <app-avatar [utente]="io()" [grande]="true" />
+    <div><h2>{{ io().nome }}</h2><span>Le recensioni che scrivi da qui sono tue.</span></div>
+    <button type="button" class="btn btn-sm" (click)="esci()"><app-icona nome="logout" />Esci</button>
+  </section>
+
+  <section class="settings-card">
+    <h2>Cambia password</h2>
+    <form novalidate (submit)="cambiaPassword($event, attuale, nuova, ripeti)">
+      <input class="visually-hidden" type="text" autocomplete="username" [value]="io().username" tabindex="-1" aria-hidden="true" readonly />
+      <div class="field"><label for="p1">Password attuale</label>
+        <input #attuale id="p1" class="input" type="password" autocomplete="current-password" [attr.aria-invalid]="!!errori()['passwordAttuale']" />
+        <div class="field-error" role="alert">{{ errori()['passwordAttuale'] }}</div></div>
+      <div class="field"><label for="p2">Nuova password</label>
+        <input #nuova id="p2" class="input" type="password" autocomplete="new-password" maxlength="72" [attr.aria-invalid]="!!errori()['nuovaPassword']" />
+        <div class="field-hint">Almeno 10 caratteri.</div>
+        <div class="field-error" role="alert">{{ errori()['nuovaPassword'] }}</div></div>
+      <div class="field"><label for="p3">Ripeti la nuova password</label>
+        <input #ripeti id="p3" class="input" type="password" autocomplete="new-password" maxlength="72" [attr.aria-invalid]="!!errori()['ripeti']" />
+        <div class="field-error" role="alert">{{ errori()['ripeti'] }}</div></div>
+      <button type="submit" class="btn btn-secondary btn-block" [disabled]="attesa()">Cambia password</button>
+    </form>
+  </section>
+
+  <section class="settings-card">
+    <h2>Copia dei dati</h2>
+    <p>Scarica schede e recensioni in un file JSON. Le foto non sono comprese.</p>
+    <button type="button" class="btn" (click)="scarica()"><app-icona nome="download" />Scarica</button>
+  </section>
+
+  <section class="settings-card">
+    <h2>Sul telefono</h2>
+    <p class="muted">Dal menu del browser scegli «Aggiungi a schermata Home»: Recensushimi si apre come un'app.</p>
+  </section>
+</div>
+<div class="onde" aria-hidden="true"></div>

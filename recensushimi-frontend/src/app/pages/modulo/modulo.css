@@ -1,0 +1,297 @@
+:host {
+  display: block;
+}
+.form-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+.form-page > p {
+  margin: 8px 0 22px;
+}
+.tipo {
+  margin-bottom: 24px;
+}
+.form-section {
+  padding-top: 18px;
+  border-top: 3px solid var(--ink);
+}
+.form-section + .form-section {
+  margin-top: 26px;
+}
+.form-section.gabriele {
+  border-top-color: var(--gab);
+}
+.form-section.denise {
+  border-top-color: var(--den);
+}
+.form-section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.num {
+  color: var(--gold);
+}
+.form-body, .field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.counter {
+  align-self: flex-end;
+  color: var(--ink-2);
+  font-size: .875rem;
+}
+.counter.over {
+  color: var(--danger);
+  font-weight: 700;
+}
+.dup-warning {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--gold);
+  color: var(--bg);
+}
+.dup-warning .icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- scelte affiancate ---------- */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.segmented.due {
+  grid-template-columns: 1fr 1fr;
+}
+.segmented.tre {
+  grid-template-columns: repeat(3, 1fr);
+}
+.segmented button {
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 700;
+  transition: background-color var(--t), color var(--t);
+}
+.segmented button + button {
+  border-left: 1.5px solid var(--line);
+}
+.segmented button[aria-checked="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.segmented button:focus-visible {
+  outline-offset: -5px;
+}
+.segmented.invalid {
+  border: 2.5px solid var(--danger);
+}
+
+/* ---------- piatti ---------- */
+.dish-rows {
+  display: grid;
+  gap: 8px;
+}
+.dish-rows:not(:empty) + div {
+  margin-top: 4px;
+}
+.dish-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  gap: 6px;
+  animation: entra 200ms var(--ease);
+}
+@keyframes entra { from { opacity: 0; transform: translateY(-8px); } }
+.dish-row .btn-icon {
+  width: 44px;
+  height: 50px;
+  color: var(--ink-2);
+}
+.dish-row .btn-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+.rec-toggle {
+  min-width: 50px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: .95rem;
+}
+.rec-toggle .icon {
+  width: 22px;
+  height: 22px;
+  transition: transform 180ms var(--ease-molla);
+}
+.rec-toggle:active .icon {
+  transform: scale(.6);
+}
+.rec-toggle[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.rec-toggle .lbl {
+  display: none;
+}
+
+/* ---------- foto ---------- */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.photo-item {
+  background: var(--surface);
+  animation: entra 200ms var(--ease);
+}
+.photo-thumb {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--surface-2);
+}
+.photo-thumb img, .photo-thumb app-foto-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 9px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.photo-size {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 2px 7px;
+  background: var(--bg);
+  font-size: .8125rem;
+}
+.photo-tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.photo-tools button {
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+}
+.photo-tools button[disabled] {
+  color: var(--line);
+  cursor: default;
+}
+.photo-tools button:focus-visible, .photo-item input:focus-visible {
+  outline-offset: -3px;
+}
+.photo-item input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 10px;
+  border: none;
+  border-top: 1.5px solid var(--line);
+  background: none;
+  font-size: 16px;
+}
+.photo-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--t);
+}
+.photo-add:hover {
+  border-color: var(--ink);
+}
+.photo-add:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.photo-add.disabled {
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.photo-busy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--line-soft);
+  border-top-color: var(--gold);
+  animation: gira 800ms linear infinite;
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+.altra {
+  margin: 18px 0 0;
+  color: var(--ink-2);
+  font-size: .95rem;
+}
+
+/* ---------- Annulla e Salva ---------- */
+.form-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 46;
+  padding: 12px max(var(--lato), calc(50% - 360px)) calc(16px + var(--safe-b));
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 10px;
+  background: var(--notte);
+  border-top: 2px solid var(--line-soft);
+}
+@media (min-width: 640px) {
+  .rec-toggle .lbl {
+    display: inline;
+  }
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .photo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* l'unica che resta: dice che le foto sono in lavorazione */
+  .spinner {
+    animation: gira 2400ms linear infinite !important;
+  }
+}

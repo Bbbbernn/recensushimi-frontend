@@ -1,0 +1,73 @@
+.star-input {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  background: var(--surface);
+}
+.star-input.invalid {
+  box-shadow: inset 0 0 0 2.5px var(--danger);
+}
+/* larga quanto il riquadro: cinque parti uguali, quindi mezza stella e' larga circa 30 px */
+.star-input-track {
+  display: flex;
+  max-width: 420px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+.s {
+  flex: 1;
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+}
+.s svg {
+  width: min(56px, 92%);
+  pointer-events: none;
+}
+.star-empty {
+  fill: var(--line-soft);
+}
+/* ogni stella che si accende scatta; con piu' stelle insieme, una dopo l'altra */
+.star-fill {
+  fill: var(--gold);
+  transform-box: view-box;
+  transform-origin: center;
+  animation: scatta 180ms var(--ease-molla) both;
+}
+.s:nth-child(2) .star-fill {
+  animation-delay: 25ms;
+}
+.s:nth-child(3) .star-fill {
+  animation-delay: 50ms;
+}
+.s:nth-child(4) .star-fill {
+  animation-delay: 75ms;
+}
+.s:nth-child(5) .star-fill {
+  animation-delay: 100ms;
+}
+@keyframes scatta { from { transform: scale(.6); } }
+.star-input-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.star-input-label strong {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.star-input-label span {
+  color: var(--ink-2);
+  text-align: right;
+}
+@media (forced-colors: active) {
+  .star-fill {
+    fill: CanvasText;
+  }
+}

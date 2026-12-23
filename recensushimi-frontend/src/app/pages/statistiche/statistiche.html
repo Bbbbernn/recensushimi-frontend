@@ -1,0 +1,158 @@
+<h1 class="titolo-pagina">Statistiche</h1>
+@if (dati(); as d) {
+  @if (d.visitati < 2) {
+    <app-stato-vuoto titolo="Ancora pochi dati">
+      <p>Servono almeno due ristoranti visitati per avere statistiche sensate.</p>
+      <a class="btn btn-primary" routerLink="/nuovo"><app-icona nome="plus" />Aggiungi un ristorante</a>
+    </app-stato-vuoto>
+  } @else {
+    <div class="stat-grid">
+      <section class="kpis" aria-label="In breve">
+        <div class="kpi visitati"><strong>{{ d.visitati }}</strong><span><b>Visitati</b>{{ d.recensitiDaEntrambi }} recensiti da entrambi</span></div>
+        <div class="kpi"><strong>{{ d.daProvare }}</strong><span>Da provare</span></div>
+        <div class="kpi"><strong>{{ d.preferiti }}</strong><span>Preferiti</span></div>
+      </section>
+
+      <section class="duello" aria-label="Gabriele vs Denise">
+        <div class="duello-media">
+          <strong>{{ F.uno(d.mediaCoppia ?? 0) }}</strong>
+          <div><app-stelle [voto]="d.mediaCoppia" misura="lg" /><span>Media di coppia</span></div>
+        </div>
+        <div class="duello-voti">
+          @for (u of d.utenti; track u.utente.username) {
+            <div [class]="'duello-voto ' + u.utente.username">
+              <span class="chi"><app-avatar [utente]="u.utente" />{{ u.utente.nome }}</span>
+              <strong class="numero">{{ u.media === null ? '–' : F.uno(u.media) }}</strong>
+              <span>di media</span>
+            </div>
+          }
+        </div>
+        <table class="duello-righe">
+          <caption class="visually-hidden">Gabriele e Denise a confronto</caption>
+          <thead class="visually-hidden"><tr><th scope="col">Gabriele</th><th scope="col">Voce</th><th scope="col">Denise</th></tr></thead>
+          <tbody>
+            <tr><td>{{ d.utenti[0].recensioni }}</td><th scope="row">recensioni</th><td>{{ d.utenti[1].recensioni }}</td></tr>
+            <tr>
+              <td>{{ d.utenti[0].spesaMedia === null ? '–' : F.euro(d.utenti[0].spesaMedia) }}</td>
+              <th scope="row">a testa in media</th>
+              <td>{{ d.utenti[1].spesaMedia === null ? '–' : F.euro(d.utenti[1].spesaMedia) }}</td>
+            </tr>
+            <tr>
+              <td>{{ d.utenti[0].percentualeCiTornerei === null ? '–' : d.utenti[0].percentualeCiTornerei + '%' }}</td>
+              <th scope="row">tornerebbe</th>
+              <td>{{ d.utenti[1].percentualeCiTornerei === null ? '–' : d.utenti[1].percentualeCiTornerei + '%' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="severity">{{ severita() }}</p>
+      </section>
+
+      @for (c of [{ titolo: 'Top 5', voci: d.top }, { titolo: 'Flop 3', voci: d.flop }]; track c.titolo) {
+        <section class="stat-card">
+          <h2>{{ c.titolo }}</h2>
+          @if (c.voci.length) {
+            <ol class="rank-list">
+              @for (r of c.voci; track r.id) {
+                <li>
+                  <a [routerLink]="['/ristorante', r.id]">
+                    <span class="rank-pos">{{ $index + 1 }}</span>
+                    <span class="rank-testo"><span class="rank-name">{{ r.nome }}</span><span class="rank-sub">{{ r.citta }} · {{ r.cucina }}</span></span>
+                    <span class="rank-val">{{ F.uno(r.mediaCoppia ?? 0) }}</span>
+                  </a>
+                </li>
+              }
+            </ol>
+          } @else {
+            <p class="muted small">Servono più di 5 ristoranti per avere un flop distinto dalla top 5.</p>
+          }
+        </section>
+      }
+
+      <section class="stat-card">
+        <h2>Distribuzione dei voti</h2>
+        <div class="legend"><span><i class="g"></i>Gabriele</span><span><i class="d"></i>Denise</span></div>
+        <app-grafico titolo="Quante volte è stato dato ogni voto" [colonne]="voti()" />
+        <details class="table-toggle">
+          <summary>Vedi i dati in tabella<app-icona nome="chevronDown" /></summary>
+          <table class="data-table">
+            <thead><tr><th>Voto</th><th class="num">Gabriele</th><th class="num">Denise</th></tr></thead>
+            <tbody>
+              @for (c of voti(); track c.etichetta) {
+                <tr><td>{{ c.etichetta }}</td><td class="num">{{ c.valori[0].numero }}</td><td class="num">{{ c.valori[1].numero }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="stat-card">
+        <h2>Confronto di coppia</h2>
+        @if (d.confronto.percentualeAccordo !== null) {
+          <div class="couple-head">
+            <div><div class="big-pct">{{ d.confronto.percentualeAccordo }}%</div><div class="muted">d'accordo (al massimo mezza stella di differenza)</div></div>
+            <div><div class="big-pct">{{ F.uno(d.confronto.divergenzaMedia ?? 0) }}</div><div class="muted">stelle di differenza in media</div></div>
+          </div>
+          @if (d.confronto.maggioriDisaccordi.length) {
+            <h3>I maggiori disaccordi</h3>
+            <ol class="rank-list disaccordi">
+              @for (r of d.confronto.maggioriDisaccordi; track r.id) {
+                <li><a [routerLink]="['/ristorante', r.id]"><span class="rank-name">{{ r.nome }}</span><app-confronto [ristorante]="r" [etichetta]="false" /></a></li>
+              }
+            </ol>
+          } @else {
+            <p class="muted">Siete sempre d'accordo: nessuna differenza di voto!</p>
+          }
+        } @else {
+          <p class="muted">Nessun ristorante è stato ancora recensito da entrambi.</p>
+        }
+      </section>
+
+      @for (b of barre(); track b.titolo) {
+        <section class="stat-card">
+          <h2>{{ b.titolo }}</h2>
+          <div class="hbars">
+            @for (v of b.voci; track v.nome) {
+              <div class="hbar">
+                <span class="lbl">{{ v.nome }}</span>
+                <span class="val"><b>{{ v.numero }}</b> · media {{ F.uno(v.media ?? 0) }}</span>
+                <span class="track" aria-hidden="true"><span class="fill" [style.width.%]="(v.numero / b.massimo) * 100"></span></span>
+              </div>
+            }
+          </div>
+        </section>
+      }
+      <section class="stat-card">
+        <h2>Ristoranti per mese</h2>
+        <app-grafico titolo="Ristoranti visitati negli ultimi 12 mesi" [colonne]="mesi()" />
+      </section>
+      <section class="stat-card">
+        <h2>Tag più usati</h2>
+        <div class="chips">
+          @for (t of d.tag; track t.nome) {
+            <button type="button" class="chip" (click)="filtraTag(t.nome)">#{{ t.nome }} <span class="chip-count">{{ t.numero }}</span></button>
+          } @empty {
+            <p class="muted small">Nessun tag ancora.</p>
+          }
+        </div>
+      </section>
+      <section class="stat-card">
+        <h2>Piatti consigliati</h2>
+        <ul class="piatti">
+          @for (p of d.piattiConsigliati; track p.nome) {
+            <li>{{ p.nome }}@if (p.numero > 1) { <span>×{{ p.numero }}</span> }</li>
+          } @empty {
+            <li class="muted">Nessun piatto consigliato ancora.</li>
+          }
+        </ul>
+      </section>
+    </div>
+    <div class="onde" aria-hidden="true"></div>
+  }
+} @else if (errore()) {
+  <app-stato-vuoto titolo="Non riesco a leggere le statistiche" arte="chiuso">
+    <p>{{ errore() }}</p>
+    <button type="button" class="btn btn-primary" (click)="carica()">Riprova</button>
+  </app-stato-vuoto>
+} @else {
+  <p class="muted" role="status">Faccio i conti…</p>
+}

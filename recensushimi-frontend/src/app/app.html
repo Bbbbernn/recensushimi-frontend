@@ -1,0 +1,106 @@
+<!-- disegni condivisi: ritaglio delle mezze stelle, onde, tratteggio di Denise nei grafici, bordo irregolare dei timbri -->
+<svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+  <clipPath id="mezza-stella" clipPathUnits="userSpaceOnUse"><rect width="12" height="24" /></clipPath>
+  <pattern id="onde" width="40" height="20" patternUnits="userSpaceOnUse">
+    <g fill="#16263D" stroke="#3D5A7A" stroke-width="1.2">
+      <circle cx="20" cy="0" r="19" /><circle cx="20" cy="0" r="13" /><circle cx="20" cy="0" r="7" />
+      <circle cx="0" cy="10" r="19" /><circle cx="0" cy="10" r="13" /><circle cx="0" cy="10" r="7" />
+      <circle cx="40" cy="10" r="19" /><circle cx="40" cy="10" r="13" /><circle cx="40" cy="10" r="7" />
+      <circle cx="20" cy="20" r="19" /><circle cx="20" cy="20" r="13" /><circle cx="20" cy="20" r="7" />
+      <circle cx="0" cy="30" r="19" /><circle cx="0" cy="30" r="13" /><circle cx="0" cy="30" r="7" />
+      <circle cx="40" cy="30" r="19" /><circle cx="40" cy="30" r="13" /><circle cx="40" cy="30" r="7" />
+      <circle cx="20" cy="40" r="19" /><circle cx="20" cy="40" r="13" /><circle cx="20" cy="40" r="7" />
+    </g>
+  </pattern>
+  <pattern id="tratto" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="7" height="7" fill="#F6B3C2" /><rect width="2.5" height="7" fill="#0E1828" />
+  </pattern>
+  <filter id="inciso" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="3.5" />
+  </filter>
+  <filter id="inciso-fine" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="1.3" />
+  </filter>
+</svg>
+
+<!-- sul telefono la testata c'e' solo nell'elenco e scorre via; sugli schermi grandi c'e' ovunque, col menu -->
+@if (dentro()) {
+  <header class="app-header" [class.solo-largo]="url().split('?')[0] !== '/'">
+    <app-illustrazione nome="quartiere" />
+    <div class="app-header-inner">
+      <a class="logo" routerLink="/" aria-label="Recensushimi, vai all'elenco">Recensushimi</a>
+      <nav class="top-nav" aria-label="Navigazione principale">
+        @for (v of menu; track v.link) {
+          <a [routerLink]="v.link" [attr.aria-current]="v.attiva(url()) ? 'page' : null"><app-icona [nome]="v.icona" />{{ v.nome }}</a>
+        }
+        <a class="btn btn-primary btn-sm" routerLink="/nuovo" [attr.aria-current]="url().startsWith('/nuovo') ? 'page' : null"><app-icona nome="plus" />Nuovo</a>
+      </nav>
+    </div>
+  </header>
+}
+
+<main #principale tabindex="-1"><router-outlet /></main>
+
+@if (dentro() && !inModulo()) {
+  <nav class="bottom-nav" aria-label="Navigazione">
+    @for (v of menu; track v.link) {
+      <a [routerLink]="v.link" [attr.aria-current]="v.attiva(url()) ? 'page' : null"><app-icona [nome]="v.icona" /><span>{{ v.nome }}</span></a>
+    }
+  </nav>
+}
+
+<div class="toasts" aria-live="polite">
+  @if (sveglia.inAttesa()) {
+    <div class="attesa" animate.leave="via">
+      <svg class="scena" viewBox="0 0 330 205" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <path d="M0 8q165 26 330 0" fill="none" stroke="#F4EBDA" stroke-width="1.5" />
+        @for (y of [26, 34, 31, 34, 26]; track $index) {
+          <g [attr.transform]="'translate(' + (25 + $index * 60) + ' ' + y + ')'">
+            <path d="M20-16V4" stroke="#F4EBDA" stroke-width="1.5" />
+            <rect x="2" y="4" width="36" height="42" rx="13" fill="#33506F" />
+            <g class="lume" [style.animation-delay.ms]="$index * 900">
+              <circle cx="20" cy="25" r="34" fill="#F3B73C" opacity=".16" />
+              <rect x="2" y="4" width="36" height="42" rx="13" fill="#F0593A" />
+              <path d="M4 16h32M3 25h34M4 34h32" stroke="#B93419" stroke-width="2" />
+            </g>
+            <path d="M11 1h18v5H11zM11 44h18v5H11z" fill="#F4EBDA" />
+          </g>
+        }
+        @for (x of [143, 165, 187]; track x) {
+          <path class="fumo" [style.animation-delay.ms]="$index * 600" [attr.d]="'M' + x + ' 142q-9-11 0-21t0-21'" fill="none" stroke="#F4EBDA" stroke-width="4" stroke-linecap="round" />
+        }
+        <path d="M106 146h118a59 48 0 0 1-118 0z" fill="#F4EBDA" />
+        <path d="M117 156h96" stroke="#F0593A" stroke-width="5" stroke-linecap="round" />
+        <path d="M149 190h32v8h-32z" fill="#F4EBDA" />
+        <path d="M0 197h330v8H0z" fill="#3D5A7A" />
+      </svg>
+      <p><strong>Sto svegliando la cucina<span class="puntini">…</span></strong>Dopo una pausa il server ci mette un minuto o due.</p>
+    </div>
+  }
+  @for (a of avvisi.avvisi(); track a.id) {
+    <div [class]="'toast ' + a.tipo" [class.salvata]="a.testo === 'Recensione salvata'" [attr.role]="a.tipo === 'error' ? 'alert' : 'status'" animate.leave="via">
+      <span class="segno"><app-icona [nome]="a.tipo === 'error' ? 'alert' : a.tipo === 'success' ? 'check' : 'info'" /></span>
+      <p>{{ a.testo }}</p>
+      @if (a.azione; as az) {
+        <button type="button" class="toast-azione" (click)="avvisi.chiudi(a.id); az.esegui()">{{ az.nome }}</button>
+      }
+      <button type="button" class="toast-close" aria-label="Chiudi" (click)="avvisi.chiudi(a.id)"><app-icona nome="close" /></button>
+    </div>
+  }
+</div>
+
+@if (avvisi.domanda(); as d) {
+  <app-modale animate.leave="esce" [titolo]="d.titolo" [chiudiFuori]="!d.pericolo" (chiudi)="d.rispondi(false)">
+    <p>{{ d.testo }}</p>
+    <ng-container azioni>
+      <button type="button" class="btn btn-secondary" [attr.data-focus]="d.pericolo ? '' : null" (click)="d.rispondi(false)">{{ d.annulla ?? 'Annulla' }}</button>
+      <button type="button" class="btn" [class.btn-danger]="d.pericolo" [class.btn-primary]="!d.pericolo"
+        [attr.data-focus]="d.pericolo ? null : ''" (click)="d.rispondi(true)">
+        @if (d.pericolo) {
+          <app-icona nome="alert" />
+        }
+        {{ d.conferma }}
+      </button>
+    </ng-container>
+  </app-modale>
+}

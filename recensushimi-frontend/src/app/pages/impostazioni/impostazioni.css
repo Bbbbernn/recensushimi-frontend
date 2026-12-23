@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+.settings-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  max-width: 560px;
+  margin-top: 24px;
+}
+.settings-card h2 {
+  margin-bottom: 10px;
+}
+.settings-card + .settings-card + .settings-card {
+  padding-top: 22px;
+  border-top: 1.5px solid var(--line-soft);
+}
+.io {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--suo);
+  color: var(--bg);
+  line-height: 1.3;
+}
+.io.gabriele {
+  --suo: var(--gab);
+}
+.io.denise {
+  --suo: var(--den);
+}
+.io div {
+  flex: 1;
+}
+.io h2 {
+  margin: 0;
+  font-weight: 800;
+}
+.io .avatar {
+  background: var(--bg);
+  color: var(--suo);
+}
+.io .btn {
+  flex: none;
+  min-height: 48px;
+  border-color: var(--bg);
+  background: var(--bg);
+}
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}

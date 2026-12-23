@@ -1,0 +1,186 @@
+@if (ristorante(); as r) {
+  @let g = recensioni()[0].recensione;
+  @let d = recensioni()[1].recensione;
+  <div class="detail-layout">
+    <div class="detail-sx">
+      <div class="gallery-wrap" [attr.data-foto]="r.id">
+        @if (r.foto.length) {
+          <div #galleria class="gallery" (scroll)="scorso()">
+            @for (f of r.foto; track f.id) {
+              <button type="button" [attr.aria-label]="'Apri foto ' + ($index + 1) + ' di ' + r.foto.length + ' a schermo intero'" (click)="aperta.set($index)">
+                <app-foto-img [id]="f.id" [alt]="f.didascalia ?? 'Foto di ' + r.nome" />
+                @if (f.didascalia) {
+                  <span class="didascalia">{{ f.didascalia }}</span>
+                }
+              </button>
+            }
+          </div>
+          @if (r.foto.length > 1) {
+            <span class="conta" aria-hidden="true">{{ pagina() + 1 }} / {{ r.foto.length }}</span>
+            <button type="button" class="btn btn-icon gallery-nav prev" aria-label="Foto precedente" (click)="sfoglia(-1)"><app-icona nome="chevronLeft" /></button>
+            <button type="button" class="btn btn-icon gallery-nav next" aria-label="Foto successiva" (click)="sfoglia(1)"><app-icona nome="chevronRight" /></button>
+          }
+        } @else {
+          <div class="placeholder"><app-illustrazione nome="placeholder" /></div>
+        }
+      </div>
+      @for (v of recensioni(); track v.utente.username) {
+        @if (v.recensione && v.utente.username === io().username) {
+          <!-- si vede solo appena salvata una recensione: lo accende base.css -->
+          <div class="sigillo" aria-hidden="true"><div><strong>{{ F.voto(v.recensione.voto) }}</strong><span><app-avatar [utente]="v.utente" />{{ v.utente.nome }}</span></div></div>
+        }
+      }
+      <a class="back-link" routerLink="/"><app-icona nome="back" /><span>Ristoranti</span></a>
+      <button type="button" class="cuore" [class.pieno]="r.preferito" [attr.aria-pressed]="r.preferito" aria-label="Preferito" (click)="cuore(r)">
+        <app-icona nome="heart" [piena]="r.preferito" />
+      </button>
+
+      <div class="detail-head">
+        <h1>{{ r.nome }}</h1>
+        <p class="detail-meta">
+          {{ r.cucina }}
+          @if (r.fasciaPrezzo; as f) {
+            · <app-prezzo [fascia]="f" />
+          }
+          @if (r.dataVisita; as quando) {
+            · {{ F.data(quando) }}
+          }
+        </p>
+      </div>
+      <div class="detail-address">
+        <span>{{ r.indirizzo ? r.indirizzo + ', ' : '' }}{{ r.citta }}</span>
+        <a class="maps-link" [href]="mappa()" target="_blank" rel="noopener">Apri in Mappe<app-icona nome="external" /></a>
+      </div>
+    </div>
+
+    <div class="detail-dx">
+      @if (r.stato === 'VISITATO') {
+        <section aria-label="Gabriele vs Denise">
+          <div class="duello">
+            <div class="duello-media">
+              <strong>{{ F.uno(r.mediaCoppia ?? 0) }}</strong>
+              <div>
+                <app-stelle [voto]="r.mediaCoppia" misura="lg" />
+                <span>{{ r.recensioni.length === 2 ? 'Media di coppia' : 'Solo il voto di ' + r.recensioni[0].utente.nome }}</span>
+              </div>
+            </div>
+            <div class="duello-voti">
+              @for (v of recensioni(); track v.utente.username) {
+                <div [class]="'duello-voto ' + v.utente.username" [class.manca]="!v.recensione">
+                  <span class="chi"><app-avatar [utente]="v.utente" />{{ v.utente.nome }}</span>
+                  @if (v.recensione; as x) {
+                    <strong class="numero">{{ F.voto(x.voto) }}</strong>
+                    <span>{{ F.parolaVoto(x.voto) }}</span>
+                  } @else {
+                    <span>{{ v.utente.username === io().username ? 'Non hai ancora recensito' : v.utente.nome + ' non ha ancora recensito' }}</span>
+                  }
+                </div>
+              }
+            </div>
+            @if ((g?.spesaATesta ?? d?.spesaATesta ?? null) !== null || (g?.ciTornerei ?? d?.ciTornerei ?? null) !== null) {
+              <table class="duello-righe">
+                <caption class="visually-hidden">Spesa e ritorno, a confronto</caption>
+                <thead class="visually-hidden"><tr><th scope="col">Gabriele</th><th scope="col">Voce</th><th scope="col">Denise</th></tr></thead>
+                <tbody>
+                  @if ((g?.spesaATesta ?? d?.spesaATesta ?? null) !== null) {
+                    <tr>
+                      <td>{{ g && g.spesaATesta !== null ? F.euro(g.spesaATesta) : '–' }}</td>
+                      <th scope="row">spesa a testa</th>
+                      <td>{{ d && d.spesaATesta !== null ? F.euro(d.spesaATesta) : '–' }}</td>
+                    </tr>
+                  }
+                  @if ((g?.ciTornerei ?? d?.ciTornerei ?? null) !== null) {
+                    <tr>
+                      <td>
+                        @if (g && g.ciTornerei !== null) {
+                          <app-icona [nome]="g.ciTornerei ? 'check' : 'close'" />{{ g.ciTornerei ? 'Sì' : 'No' }}
+                        } @else { – }
+                      </td>
+                      <th scope="row">ci tornerei</th>
+                      <td>
+                        @if (d && d.ciTornerei !== null) {
+                          <app-icona [nome]="d.ciTornerei ? 'check' : 'close'" />{{ d.ciTornerei ? 'Sì' : 'No' }}
+                        } @else { – }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+            @for (v of recensioni(); track v.utente.username) {
+              @if (!v.recensione && v.utente.username === io().username) {
+                <a class="btn btn-primary aggiungi" [routerLink]="['/modifica', r.id]" [queryParams]="{ sezione: 'mia' }"><app-icona nome="plus" />Aggiungi la tua recensione</a>
+              }
+            }
+          </div>
+          @if (r.opinioniDivergenti) {
+            <app-hanko><small>{{ F.voto(r.divergenza ?? 0) }} stelle di distanza</small></app-hanko>
+          } @else if (r.divergenza !== null) {
+            <app-confronto class="accordo" [ristorante]="r" />
+          }
+        </section>
+
+        <section class="reviews">
+          <h2>Cosa ne pensate</h2>
+          @for (v of recensioni(); track v.utente.username) {
+            @if (v.recensione; as x) {
+              <article [class]="'review ' + v.utente.username">
+                <app-avatar [utente]="v.utente" />
+                <div>
+                  <h3>{{ v.utente.nome }}</h3>
+                  <p class="review-text">{{ x.testo }}</p>
+                  <p class="small muted">Ultima modifica: {{ F.dataOra(x.aggiornatoIl) }}</p>
+                </div>
+              </article>
+            }
+          }
+        </section>
+      } @else {
+        <section class="da-provare">
+          <h2>Da provare</h2>
+          <p class="muted">Nella lista dal {{ F.data(r.creatoIl.slice(0, 10)) }}</p>
+          <a class="btn btn-primary btn-block" [routerLink]="['/visita', r.id]"><app-icona nome="check" />Ci siamo stati</a>
+        </section>
+      }
+
+      @if (piatti().length) {
+        <section>
+          <h2>{{ r.stato === 'VISITATO' ? 'Piatti provati' : 'Piatti da provare' }}</h2>
+          <ul class="dish-list">
+            @for (p of piatti(); track $index) {
+              <li [class.rec]="p.consigliato"><span>{{ p.nome }}</span>
+                @if (p.consigliato) {
+                  <span class="rec-badge"><app-icona nome="star" [piena]="true" />Consigliato</span>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      @if (r.tag.length) {
+        <section class="chips" aria-label="Tag">
+          @for (t of r.tag; track t) {
+            <button type="button" class="chip" [title]="'Mostra i ristoranti con #' + t" (click)="filtraTag(t, r)">#{{ t }}</button>
+          }
+        </section>
+      }
+
+      <div class="detail-actions">
+        <a class="btn btn-secondary" [routerLink]="['/modifica', r.id]"><app-icona nome="edit" />Modifica</a>
+        <button type="button" class="btn" (click)="elimina(r)"><app-icona nome="trash" />Elimina</button>
+        <p class="small muted">Aggiunto il {{ F.dataOra(r.creatoIl) }} · scheda aggiornata il {{ F.dataOra(r.aggiornatoIl) }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="onde" aria-hidden="true"></div>
+  @if (aperta() !== null) {
+    <app-lightbox animate.leave="esce" [foto]="r.foto" [nome]="r.nome" [parti]="aperta()!" (chiudi)="aperta.set(null)" />
+  }
+} @else if (errore()) {
+  <app-stato-vuoto titolo="Non riesco ad aprire la scheda" arte="chiuso">
+    <p>{{ errore() }}</p>
+    <a class="btn btn-primary" routerLink="/">Torna ai ristoranti</a>
+  </app-stato-vuoto>
+} @else {
+  <p class="titolo-pagina muted" role="status">Un attimo…</p>
+}

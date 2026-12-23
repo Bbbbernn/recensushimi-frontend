@@ -1,0 +1,356 @@
+:host {
+  display: block;
+}
+.detail-sx {
+  position: relative;
+}
+
+/* ---------- foto a tutta larghezza, col cartiglio del nome che ci sale sopra ---------- */
+.gallery-wrap {
+  position: relative;
+  height: clamp(270px, 85vw, 380px);
+  margin: 0 calc(var(--lato) * -1);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.gallery {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+.gallery button {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.gallery button:focus-visible {
+  outline-offset: -5px;
+}
+.didascalia {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 76px 50px 16px;
+  text-align: left;
+  font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  background: linear-gradient(transparent, rgba(11, 19, 32, .85) 60%);
+}
+.conta {
+  position: absolute;
+  right: 12px;
+  bottom: 50px;
+  padding: 3px 9px;
+  background: var(--bg);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.gallery-nav {
+  display: none;
+}
+.back-link, .cuore {
+  position: absolute;
+  top: calc(16px + var(--safe-t));
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+}
+.back-link {
+  left: -4px;
+}
+.back-link span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.back-link .icon, .cuore .icon {
+  width: 23px;
+  height: 23px;
+}
+.cuore {
+  right: -4px;
+}
+.cuore .icon {
+  transition: transform 280ms var(--ease-molla), color var(--t);
+}
+.cuore:active .icon {
+  transform: scale(.55);
+  transition-duration: 60ms;
+}
+.cuore.pieno {
+  color: var(--accent);
+}
+.detail-head {
+  position: relative;
+  margin-top: -38px;
+  padding: 16px 16px 14px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.detail-head h1 {
+  font-size: 1.55rem;
+  overflow-wrap: break-word;
+}
+.detail-meta {
+  margin: 8px 0 0;
+  font-weight: 500;
+}
+.detail-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+.maps-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.maps-link .icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- timbro del salvataggio (animazione in base.css) ---------- */
+.sigillo {
+  position: absolute;
+  z-index: 2;
+  top: calc(clamp(270px, 85vw, 380px) / 2 - 92px);
+  left: calc(50% - 84px);
+  width: 168px;
+  height: 168px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--stamp);
+  transform: rotate(-7deg);
+  filter: url(#inciso);
+  visibility: hidden;
+  pointer-events: none;
+}
+.sigillo > div {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+}
+.sigillo strong {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 4.1rem;
+  line-height: .95;
+}
+.sigillo span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+}
+.sigillo .avatar {
+  background: var(--ink);
+  color: var(--stamp);
+}
+
+/* ---------- confronto ---------- */
+.detail-dx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  margin-top: 20px;
+}
+.detail-dx > section:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.duello:has(+ app-hanko) {
+  padding-bottom: 14px;
+}
+app-hanko {
+  justify-self: end;
+  margin: -14px 10px 0 0;
+}
+.accordo {
+  --riga: none;
+  margin-top: 10px;
+}
+.aggiungi {
+  display: flex;
+  margin: 0 14px 14px;
+}
+.duello-voti + .aggiungi {
+  margin-top: 14px;
+}
+
+/* ---------- recensioni ---------- */
+.reviews {
+  display: grid;
+  gap: 20px;
+}
+.review {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+}
+.review.gabriele h3 {
+  color: var(--gab);
+}
+.review.denise h3 {
+  color: var(--den);
+}
+.review-text {
+  margin: 4px 0 6px;
+  font-size: 1.0625rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review .small {
+  margin: 0;
+}
+.da-provare {
+  padding: 16px;
+  background: var(--surface);
+}
+.da-provare p {
+  margin: 2px 0 14px;
+}
+
+/* ---------- piatti e azioni ---------- */
+.dish-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dish-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  border-bottom: 1.5px solid var(--line-soft);
+  overflow-wrap: anywhere;
+}
+.dish-list .rec {
+  font-weight: 700;
+}
+.rec-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold);
+  font-size: .875rem;
+}
+.rec-badge .icon {
+  width: 16px;
+  height: 16px;
+}
+.detail-actions {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 10px;
+}
+.detail-actions .btn {
+  padding: 8px;
+}
+.detail-actions p {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+}
+
+@media (min-width: 640px) {
+  .gallery-nav {
+    position: absolute;
+    top: calc(50% - 24px);
+    display: grid;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .gallery-nav.prev {
+    left: 12px;
+  }
+  .gallery-nav.next {
+    right: 12px;
+  }
+  .detail-head {
+    margin-left: 32px;
+    margin-right: 32px;
+    padding: 20px 22px;
+  }
+  .detail-head h1 {
+    font-size: 2rem;
+  }
+}
+@media (min-width: 1025px) {
+  .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+    padding-top: 78px;
+  }
+  .detail-sx {
+    position: sticky;
+    top: 24px;
+  }
+  .gallery-wrap {
+    height: 500px;
+    margin: 0;
+  }
+  .sigillo {
+    top: 140px;
+  }
+  .back-link {
+    top: -58px;
+    left: 0;
+    width: auto;
+    display: inline-flex;
+    gap: 8px;
+    background: none;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .back-link span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+  .cuore {
+    top: 12px;
+    right: 12px;
+  }
+  .detail-dx {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,86 @@
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  background: #05090F;
+  color: var(--ink);
+  touch-action: none;
+  animation: apre 200ms var(--ease) both;
+}
+.lightbox:focus, .lightbox:focus-visible {
+  outline: none;
+}
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(12px + var(--safe-t)) 10px 8px 16px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.btn-icon {
+  border: none;
+}
+/* mentre si trascina verso il basso, posizione e opacita' le mette il componente; al rilascio torna su in 200 ms */
+.lightbox-stage {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  transition: transform 200ms var(--ease), opacity 200ms;
+}
+.lightbox-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  overscroll-behavior: contain;
+}
+.lightbox-track::-webkit-scrollbar {
+  display: none;
+}
+.lightbox-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+/* le frecce stanno in basso, a portata di pollice, ai lati della didascalia */
+.lightbox-caption {
+  display: grid;
+  place-items: center;
+  min-height: calc(84px + var(--safe-b));
+  padding: 12px 84px calc(16px + var(--safe-b));
+  text-align: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.lightbox-nav {
+  position: absolute;
+  top: calc(100% + 14px);
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.lightbox-nav[disabled] {
+  border-color: var(--line-soft);
+  color: var(--line);
+  opacity: 1;
+}
+.lightbox-nav.prev {
+  left: 16px;
+}
+.lightbox-nav.next {
+  right: 16px;
+}
+@keyframes apre { from { opacity: 0; transform: scale(.97); } }

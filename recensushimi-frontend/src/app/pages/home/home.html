@@ -1,0 +1,81 @@
+<h1 class="visually-hidden">Ristoranti</h1>
+
+@if (archivio.ristoranti(); as tutti) {
+  @if (!tutti.length) {
+    <app-stato-vuoto titolo="Il vostro diario è ancora vuoto">
+      <p>Aggiungete il primo ristorante: ognuno potrà lasciare il proprio voto e la propria recensione.</p>
+      <a class="btn btn-primary" routerLink="/nuovo"><app-icona nome="plus" />Aggiungi il primo ristorante</a>
+    </app-stato-vuoto>
+  } @else {
+    <div class="home-tools">
+      <div class="schede" role="group" aria-label="Quali ristoranti">
+        <button type="button" [attr.aria-pressed]="vista().stato === 'VISITATO'" (click)="scheda('VISITATO')">Visitati <span>{{ totali().VISITATO }}</span></button>
+        <button type="button" [attr.aria-pressed]="vista().stato === 'DA_PROVARE'" (click)="scheda('DA_PROVARE')">Da provare <span>{{ totali().DA_PROVARE }}</span></button>
+      </div>
+      <div class="cerca-riga">
+        <div class="search-box" role="search">
+          <app-icona nome="search" />
+          <input #campo type="search" aria-label="Cerca" placeholder="Cerca ristoranti, piatti, tag…" autocomplete="off"
+            enterkeyhint="search" [value]="vista().testo" (input)="cerca(campo.value)" />
+          @if (campo.value || vista().testo) {
+            <button type="button" class="search-clear" aria-label="Svuota ricerca" (click)="svuotaRicerca(campo)"><app-icona nome="close" /></button>
+          }
+        </div>
+        <button type="button" class="filter-btn" [class.attivi]="stato.attivi()" aria-haspopup="dialog"
+          [attr.aria-label]="stato.attivi() ? 'Filtri, ' + stato.attivi() + ' attivi' : 'Filtri'" (click)="pannello.set(true)">
+          <app-icona nome="filter" />
+          @if (stato.attivi()) {
+            <span class="badge-count" aria-hidden="true">{{ stato.attivi() }}</span>
+          }
+        </button>
+      </div>
+    </div>
+    <div class="conto-riga">
+      <span class="result-count" role="status">{{ conteggio() }}</span>
+      <span class="sort-select">
+        <select #sel aria-label="Ordina per" (change)="ordina(sel.value)">
+          @for (o of ordinamenti(); track o.id) {
+            <option [value]="o.id" [selected]="o.id === ordine()">{{ o.nome }}</option>
+          }
+        </select>
+        <app-icona nome="chevronDown" />
+      </span>
+    </div>
+
+    @if (risultati().length) {
+      <div class="grid">
+        @for (r of risultati(); track r.id) {
+          <app-ristorante-card [class.grande]="$index % 7 === 0 && r.stato === 'VISITATO'" [ristorante]="r" (preferito)="cuore(r)" />
+        }
+      </div>
+    } @else if (!totali()[vista().stato]) {
+      <app-stato-vuoto [titolo]="vista().stato === 'DA_PROVARE' ? 'Nessun posto da provare' : 'Nessun ristorante visitato'">
+        <p>{{ vista().stato === 'DA_PROVARE' ? 'Segnate qui i ristoranti che vi incuriosiscono: quando ci andate diventano recensioni.' : 'Per ora avete solo posti da provare.' }}</p>
+        <a class="btn btn-primary" routerLink="/nuovo" [queryParams]="{ stato: vista().stato }"><app-icona nome="plus" />Aggiungi</a>
+      </app-stato-vuoto>
+    } @else {
+      <app-stato-vuoto titolo="Nessun ristorante trovato" arte="noResults">
+        <p>Prova a cambiare la ricerca o ad azzerare i filtri.</p>
+        <button type="button" class="btn btn-primary" (click)="stato.azzera()">Azzera filtri</button>
+      </app-stato-vuoto>
+    }
+    <a class="fab" routerLink="/nuovo" [queryParams]="{ stato: vista().stato }" aria-label="Aggiungi un ristorante"><app-icona nome="plus" /></a>
+  }
+} @else if (archivio.errore(); as e) {
+  <app-stato-vuoto titolo="Non riesco a leggere i ristoranti" arte="chiuso">
+    <p>{{ e }}</p>
+    <button type="button" class="btn btn-primary" (click)="archivio.carica()">Riprova</button>
+  </app-stato-vuoto>
+} @else {
+  <p class="caricamento" role="status">Apparecchio la tavola<span class="puntini">…</span></p>
+  <div class="grid sagome" aria-hidden="true">
+    <div class="sagoma grande"><i></i><b></b><b></b></div>
+    @for (x of [1, 2, 3]; track x) {
+      <div class="sagoma"><i></i><b></b><b></b></div>
+    }
+  </div>
+}
+
+@if (pannello()) {
+  <app-filtri-pannello animate.leave="esce" (chiudi)="pannello.set(false)" />
+}

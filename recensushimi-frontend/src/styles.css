@@ -1,0 +1,9 @@
+/* Stili globali: colori e misure in tokens.css, elementi comuni (bottoni, chip, campi) in base.css.
+   Tutto il resto sta nel file .css del singolo componente. */
+@import '@fontsource/kaisei-tokumin/latin-700.css';
+@import '@fontsource/kaisei-tokumin/latin-800.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-400.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-500.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-700.css';
+@import './styles/tokens.css';
+@import './styles/base.css';

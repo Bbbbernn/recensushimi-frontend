@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart-svg text {
+  fill: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+.grid-line {
+  stroke: var(--line-soft);
+}
+.bar-g {
+  fill: var(--gab);
+}
+/* tratteggio: si distingue anche senza il colore (motivo in app.html) */
+.bar-d {
+  fill: url(#tratto);
+}
+.bar-m {
+  fill: var(--ink);
+}
+.hit {
+  fill: transparent;
+}
+.col.scelta .hit {
+  fill: var(--surface);
+}
+.col.scelta text {
+  fill: var(--ink);
+  font-weight: 700;
+}
+.nota {
+  min-height: 1.5em;
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-size: .95rem;
+}
+.col path {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: cresce 400ms var(--ease) both;
+}
+@keyframes cresce { from { transform: scaleY(0); } }
+/* dove si puo', le colonne crescono mentre il grafico entra nello schermo */
+@supports (animation-timeline: view()) {
+  :host {
+    view-timeline-name: --grafico;
+  }
+  .col path {
+    animation-duration: auto;
+    animation-timeline: --grafico;
+    animation-range: entry 30% entry 100%;
+  }
+}

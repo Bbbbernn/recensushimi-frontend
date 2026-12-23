@@ -1,0 +1,59 @@
+/* Notte d'indaco: colori, font, misure e tempi. Tra parentesi il pigmento a cui si ispira ogni colore. */
+:root {
+  color-scheme: dark;
+
+  /* superfici */
+  --notte: #0B1320;       /* cielo, barre in basso */
+  --bg: #0E1828;          /* sfondo (kachi) e testo scritto sui colori */
+  --surface: #16263D;     /* card e campi (ai) */
+  --surface-2: #23405F;   /* segnaposto, sagome di caricamento */
+  --line: #56789C;        /* bordi dei controlli (hanada) */
+  --line-soft: #3D5A7A;   /* righe divisorie, stelle spente */
+
+  /* testo e carta */
+  --ink: #F4EBDA;         /* testo, cartigli, cornici, bottoni chiari (kinari) */
+  --ink-2: #B7C3D1;       /* testo secondario (nezumi) */
+
+  /* accenti, ognuno con un solo ruolo */
+  --accent: #F0593A;      /* azione principale, cuore, voce attiva (shu) */
+  --accent-hover: #FF7455;
+  --gold: #F3B73C;        /* stelle, consigliati, focus (yamabuki) */
+  --stamp: #B93419;       /* inchiostro dei timbri, sulla carta (shu scuro) */
+  --danger: #FF7A70;      /* errori ed eliminazione, sempre con un'icona (enji) */
+  --ok: #A9BE6C;          /* conferme (matcha) */
+
+  /* le due persone: il colore va sempre insieme alla forma */
+  --gab: #7DB4EA;         /* Gabriele, cerchio (asagi) */
+  --den: #F6B3C2;         /* Denise, rombo (sakura) */
+  --rombo: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+
+  --font-serif: "Kaisei Tokumin", "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 4px;
+  --cornice: 3px solid var(--ink);
+  --shadow-lg: 0 8px 28px rgba(5, 9, 15, .6);
+
+  --lato: 16px;           /* margine laterale delle pagine */
+  --bottomnav-h: 68px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+
+  /* movimento */
+  --ease: cubic-bezier(.2, .8, .2, 1);         /* entrate: parte svelta, si posa piano */
+  --ease-molla: cubic-bezier(.34, 1.56, .64, 1); /* stelle e cuore: supera di poco e torna */
+  --ease-batti: cubic-bezier(.6, 0, .9, .4);   /* il timbro che cade */
+  --t: 200ms;
+
+  --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='%230E1828' stroke='%233D5A7A' stroke-width='1.2'%3E%3Ccircle cx='20' cy='0' r='19'/%3E%3Ccircle cx='20' cy='0' r='13'/%3E%3Ccircle cx='20' cy='0' r='7'/%3E%3Ccircle cx='0' cy='10' r='19'/%3E%3Ccircle cx='0' cy='10' r='13'/%3E%3Ccircle cx='0' cy='10' r='7'/%3E%3Ccircle cx='40' cy='10' r='19'/%3E%3Ccircle cx='40' cy='10' r='13'/%3E%3Ccircle cx='40' cy='10' r='7'/%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Ccircle cx='20' cy='20' r='7'/%3E%3Ccircle cx='0' cy='30' r='19'/%3E%3Ccircle cx='0' cy='30' r='13'/%3E%3Ccircle cx='0' cy='30' r='7'/%3E%3Ccircle cx='40' cy='30' r='19'/%3E%3Ccircle cx='40' cy='30' r='13'/%3E%3Ccircle cx='40' cy='30' r='7'/%3E%3Ccircle cx='20' cy='40' r='19'/%3E%3Ccircle cx='20' cy='40' r='13'/%3E%3Ccircle cx='20' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (min-width: 640px) {
+  :root {
+    --lato: 24px;
+  }
+}
+@media (min-width: 1025px) {
+  :root {
+    --lato: 32px;
+  }
+}

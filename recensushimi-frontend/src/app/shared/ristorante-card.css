@@ -1,0 +1,257 @@
+/* Due forme con lo stesso contenuto: compatta (normale) e grande (classe messa dall'elenco, una ogni sette). */
+:host {
+  display: block;
+  min-width: 0;
+  --rail: none;
+  --specchio: row;
+}
+.card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 136px;
+  background: var(--surface);
+  transition: background-color var(--t);
+}
+.card-media {
+  position: relative;
+  flex: none;
+  width: 112px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.card-media > * {
+  position: absolute;
+  inset: 0;
+}
+.card-photos-count {
+  display: none;
+}
+.cartiglio {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  z-index: 1;
+  padding: 5px 7px 4px;
+  background: var(--ink);
+  color: var(--bg);
+  text-align: center;
+}
+.cartiglio strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+/* nella compatta resta solo per chi usa uno screen reader */
+.cartiglio span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.hanko {
+  position: absolute;
+  z-index: 1;
+  left: 7px;
+  bottom: 9px;
+}
+.card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 12px 12px 14px;
+}
+.card-title {
+  padding-right: 34px;
+  font-size: 1.0625rem;
+  overflow-wrap: break-word;
+}
+/* il link del titolo copre tutta la card; cuore e "ci siamo stati" restano sopra */
+.card-title a {
+  text-decoration: none;
+}
+.card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card-title a:focus-visible {
+  outline: none;
+}
+.card:has(.card-title a:focus-visible) {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.card-meta, .card-tag {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: .875rem;
+}
+.card-meta .data, .card-tag {
+  display: none;
+}
+.visita {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+}
+.cuore {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+}
+.cuore .icon {
+  width: 21px;
+  height: 21px;
+  transition: transform 280ms var(--ease-molla), color var(--t);
+}
+.cuore:active .icon {
+  transform: scale(.55);
+  transition-duration: 60ms;
+}
+.cuore.pieno {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .card:hover {
+    background: #1B2E49;
+  }
+}
+
+/* ---------- grande ---------- */
+:host(.grande) {
+  --rail: block;
+  --specchio: row-reverse;
+}
+:host(.grande) .card {
+  flex-direction: column;
+  border: var(--cornice);
+}
+:host(.grande) .card-media {
+  width: 100%;
+  height: 150px;
+  border-bottom: var(--cornice);
+}
+:host(.grande) .card-photos-count {
+  position: absolute;
+  z-index: 1;
+  top: 116px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: var(--bg);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+:host(.grande) .cartiglio {
+  top: -3px;
+  left: 14px;
+  width: 62px;
+  padding: 12px 0 10px;
+}
+:host(.grande) .cartiglio strong {
+  font-size: 1.8rem;
+}
+:host(.grande) .cartiglio span {
+  position: static;
+  display: block;
+  width: 5em;
+  height: auto;
+  margin: 3px auto 0;
+  overflow: visible;
+  clip-path: none;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+:host(.grande) .hanko {
+  left: auto;
+  right: 10px;
+  bottom: auto;
+  top: 130px;
+}
+:host(.grande) .card:has(.hanko) .card-photos-count {
+  top: auto;
+  right: auto;
+  left: 14px;
+  top: 116px;
+}
+:host(.grande) .card-body {
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 12px 14px 14px;
+}
+:host(.grande) .card-title {
+  padding: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+:host(.grande) .card-meta {
+  margin-top: -4px;
+  font-size: .95rem;
+}
+:host(.grande) .card-meta .data {
+  display: inline;
+}
+:host(.grande) .card-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+:host(.grande) .cuore {
+  top: 5px;
+  right: 5px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+}
+:host(.grande) .cuore.pieno {
+  color: var(--accent);
+}
+@media (min-width: 640px) {
+  :host(.grande) .card-media {
+    height: 240px;
+  }
+  :host(.grande) .hanko {
+    top: 220px;
+  }
+  :host(.grande) .card-photos-count, :host(.grande) .card:has(.hanko) .card-photos-count {
+    top: 206px;
+  }
+}
+@media (min-width: 1025px) {
+  :host(.grande) .card-media {
+    flex: 1;
+    min-height: 240px;
+  }
+  :host(.grande) .card-body {
+    flex: none;
+  }
+  :host(.grande) .hanko {
+    top: 60px;
+  }
+  :host(.grande) .card-photos-count, :host(.grande) .card:has(.hanko) .card-photos-count {
+    top: 8px;
+    left: 84px;
+    right: auto;
+  }
+}

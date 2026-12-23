@@ -1,0 +1,23 @@
+<div class="arte"><app-illustrazione nome="quartiere" /></div>
+<p class="insegna">Recensushimi</p>
+<form novalidate (submit)="entra($event)">
+  <h1>Chi si siede a tavola?</h1>
+  <div class="persone" role="radiogroup" aria-label="Utente">
+    @for (u of utenti; track u.username) {
+      <button type="button" role="radio" [class]="u.username" [attr.aria-checked]="chi() === u.username" (click)="scegli(u.username)">
+        <app-avatar [utente]="u" [grande]="true" />{{ u.nome }}
+      </button>
+    }
+  </div>
+  @if (chi(); as c) {
+    <div class="field">
+      <!-- nascosto: serve al gestore delle password del telefono -->
+      <input class="visually-hidden" type="text" name="username" autocomplete="username" [value]="c" tabindex="-1" aria-hidden="true" readonly />
+      <label for="password">Password</label>
+      <input #password id="password" class="input" type="password" name="password" autocomplete="current-password" enterkeyhint="go"
+        [attr.aria-invalid]="!!errore()" aria-describedby="login-errore" />
+      <div class="field-error" id="login-errore" role="alert">{{ errore() }}</div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="attesa()">{{ attesa() ? 'Un attimo…' : 'Entra' }}</button>
+  }
+</form>

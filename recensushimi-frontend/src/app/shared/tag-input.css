@@ -1,0 +1,59 @@
+.tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 5px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: text;
+}
+.tag-input:focus-within {
+  outline: 3px solid var(--gold);
+}
+.tag-input input {
+  flex: 1 1 150px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  border: none;
+  background: none;
+  font-size: 16px;
+}
+.tag-input input:focus-visible {
+  outline: none;
+}
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding-left: 12px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  animation: entra 180ms var(--ease);
+}
+.tag-chip button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+}
+.tag-chip button:focus-visible {
+  outline-color: var(--bg);
+  outline-offset: -5px;
+}
+.tag-chip .icon {
+  width: 16px;
+  height: 16px;
+}
+.field-hint {
+  margin-top: 6px;
+}
+@keyframes entra { from { opacity: 0; transform: scale(.9); } }

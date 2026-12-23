@@ -1,0 +1,54 @@
+<app-modale titolo="Filtri" [foglio]="true" (chiudi)="chiudi.emit()">
+  <div class="filter-group">
+    <app-interruttore [attivo]="filtri().soloPreferiti" (attivoChange)="stato.filtra({ soloPreferiti: $event })">Solo preferiti</app-interruttore>
+    @if (visitati()) {
+      <app-interruttore [attivo]="filtri().soloCiTornerei" (attivoChange)="stato.filtra({ soloCiTornerei: $event })">Solo dove torneremmo</app-interruttore>
+      <app-interruttore [attivo]="filtri().soloDivergenti" (attivoChange)="stato.filtra({ soloDivergenti: $event })">Solo opinioni divergenti</app-interruttore>
+      <app-interruttore [attivo]="filtri().soloConsigliati" (attivoChange)="stato.filtra({ soloConsigliati: $event })">Solo con piatti consigliati</app-interruttore>
+    }
+  </div>
+  @if (visitati()) {
+    <div class="filter-group">
+      <h3><label for="media">Voto minimo <span class="nota">media coppia</span></label></h3>
+      <div class="range-row">
+        <input #media id="media" type="range" min="0" max="5" step="0.5" [value]="filtri().mediaMinima"
+          [attr.aria-valuetext]="testoMedia()" (input)="stato.filtra({ mediaMinima: +media.value })" />
+        <output for="media">{{ testoMedia() }}</output>
+      </div>
+    </div>
+    <div class="filter-group">
+      <h3>Autore</h3>
+      <div class="chips" role="group" aria-label="Autore">
+        @for (a of autori; track a.id) {
+          <button type="button" class="chip chip-toggle" [attr.aria-pressed]="filtri().autore === a.id" (click)="stato.filtra({ autore: a.id })">{{ a.nome }}</button>
+        }
+      </div>
+    </div>
+  }
+  <div class="filter-group">
+    <h3>Fascia di prezzo</h3>
+    <div class="chips fasce" role="group" aria-label="Fascia di prezzo">
+      @for (f of [1, 2, 3, 4]; track f) {
+        <button type="button" class="chip chip-toggle" [attr.aria-pressed]="filtri().fasce.includes(f)" (click)="alternaFascia(f)">{{ '€'.repeat(f) }}</button>
+      }
+    </div>
+  </div>
+  @for (g of gruppi(); track g.chiave) {
+    @if (g.voci.length) {
+      <div class="filter-group">
+        <h3>{{ g.titolo }}</h3>
+        <div class="chips" role="group" [attr.aria-label]="g.titolo">
+          @for (v of g.voci; track v.valore) {
+            <button type="button" class="chip chip-toggle" [attr.aria-pressed]="filtri()[g.chiave].includes(v.valore)" (click)="alterna(g.chiave, v.valore)">
+              {{ g.prefisso }}{{ v.valore }} <span class="chip-count">{{ v.numero }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    }
+  }
+  <ng-container azioni>
+    <button type="button" class="btn" (click)="stato.azzera()">Azzera filtri</button>
+    <button type="button" class="btn btn-primary" (click)="chiudi.emit()">{{ bottone() }}</button>
+  </ng-container>
+</app-modale>

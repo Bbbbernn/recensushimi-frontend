@@ -1,0 +1,30 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: middle;
+}
+svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+:host(.md) svg {
+  width: 20px;
+  height: 20px;
+}
+:host(.lg) svg {
+  width: 24px;
+  height: 24px;
+}
+.star-empty {
+  fill: var(--line-soft);
+}
+.star-fill {
+  fill: var(--gold);
+}
+@media (forced-colors: active) {
+  .star-fill {
+    fill: CanvasText;
+  }
+}

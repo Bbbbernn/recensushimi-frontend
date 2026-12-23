@@ -1,0 +1,37 @@
+.filter-group + .filter-group {
+  margin-top: 22px;
+}
+h3 {
+  margin-bottom: 9px;
+}
+.nota {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: .95rem;
+  color: var(--ink-2);
+}
+.fasce {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.fasce .chip {
+  justify-content: center;
+  padding: 6px 2px;
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.range-row input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+.range-row output {
+  min-width: 80px;
+  font-weight: 700;
+  text-align: right;
+}
